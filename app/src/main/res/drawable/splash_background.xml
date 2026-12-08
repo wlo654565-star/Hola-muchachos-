@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/graphite_900" />
+    <item android:gravity="center">
+        <vector
+            android:width="120dp"
+            android:height="120dp"
+            android:viewportWidth="120"
+            android:viewportHeight="120">
+            <path
+                android:fillColor="@color/electric_blue_500"
+                android:pathData="M60,10 L90,10 C101,10 110,19 110,30 L110,90 C110,101 101,110 90,110 L30,110 C19,110 10,101 10,90 L10,30 C10,19 19,10 30,10 L60,10 Z" />
+            <path
+                android:fillColor="@color/cyan_500"
+                android:pathData="M60,30 L60,90 M30,60 L90,60"
+                android:strokeWidth="6"
+                android:strokeLineCap="round" />
+            <path
+                android:fillColor="@color/electric_blue_300"
+                android:pathData="M40,40 L55,55 L80,35"
+                android:strokeWidth="5"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round" />
+        </vector>
+    </item>
+</layer-list>

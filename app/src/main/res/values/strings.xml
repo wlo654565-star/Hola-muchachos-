@@ -1,0 +1,185 @@
+<resources>
+    <string name="app_name">Shizuku AI Operator</string>
+
+    <!-- Navigation -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_ai_operator">AI Operator</string>
+    <string name="nav_app_analyzer">App Analyzer</string>
+    <string name="nav_system_monitor">System Monitor</string>
+    <string name="nav_storage_analyzer">Storage Analyzer</string>
+    <string name="nav_shizuku_manager">Shizuku Manager</string>
+    <string name="nav_action_center">Action Center</string>
+    <string name="nav_command_center">Command Center</string>
+    <string name="nav_history">History</string>
+    <string name="nav_settings">Settings</string>
+    <string name="nav_report_generator">Report Generator</string>
+    <string name="nav_system_inspector">System Inspector</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_title">Dashboard</string>
+    <string name="dashboard_shizuku_status">Shizuku Status</string>
+    <string name="dashboard_device_status">Device Status</string>
+    <string name="dashboard_ram_available">RAM Available</string>
+    <string name="dashboard_storage">Storage</string>
+    <string name="dashboard_battery">Battery</string>
+    <string name="dashboard_quick_actions">Quick Actions</string>
+    <string name="dashboard_recent_operations">Recent Operations</string>
+    <string name="dashboard_connected">Connected</string>
+    <string name="dashboard_disconnected">Disconnected</string>
+    <string name="dashboard_request_permission">Request Permission</string>
+
+    <!-- AI Operator -->
+    <string name="ai_operator_title">AI Operator</string>
+    <string name="ai_operator_hint">Escribe tu instrucción…</string>
+    <string name="ai_operator_send">Enviar</string>
+    <string name="ai_operator_thinking">Pensando…</string>
+    <string name="ai_operator_no_connection">Sin conexión a IA externa. Usando modo local.</string>
+    <string name="ai_operator_examples">Ejemplos: Analizar apps, Ver almacenamiento, Estado RAM, Diagnóstico completo</string>
+
+    <!-- App Analyzer -->
+    <string name="app_analyzer_title">Analizador de Apps</string>
+    <string name="app_analyzer_system_apps">Apps del Sistema</string>
+    <string name="app_analyzer_user_apps">Apps de Usuario</string>
+    <string name="app_analyzer_disabled_apps">Apps Deshabilitadas</string>
+    <string name="app_analyzer_all_apps">Todas las Apps</string>
+    <string name="app_analyzer_search">Buscar apps…</string>
+    <string name="app_analyzer_package_name">Paquete: %s</string>
+    <string name="app_analyzer_version">Versión: %s</string>
+    <string name="app_analyzer_enabled">Habilitada</string>
+    <string name="app_analyzer_disabled">Deshabilitada</string>
+    <string name="app_analyzer_permissions">Permisos</string>
+    <string name="app_analyzer_components">Componentes</string>
+
+    <!-- System Monitor -->
+    <string name="system_monitor_title">Monitor del Sistema</string>
+    <string name="system_monitor_ram_total">RAM Total</string>
+    <string name="system_monitor_ram_available">RAM Disponible</string>
+    <string name="system_monitor_ram_used">RAM Usada</string>
+    <string name="system_monitor_cpu_info">Información CPU</string>
+    <string name="system_monitor_storage_total">Almacenamiento Total</string>
+    <string name="system_monitor_storage_free">Almacenamiento Libre</string>
+    <string name="system_monitor_battery_level">Nivel de Batería</string>
+    <string name="system_monitor_battery_temp">Temperatura</string>
+    <string name="system_monitor_battery_health">Salud</string>
+    <string name="system_monitor_device_info">Info Dispositivo</string>
+    <string name="system_monitor_refresh">Actualizar</string>
+
+    <!-- Storage Analyzer -->
+    <string name="storage_analyzer_title">Analizador de Almacenamiento</string>
+    <string name="storage_analyzer_scan">Escanear</string>
+    <string name="storage_analyzer_large_files">Archivos Grandes</string>
+    <string name="storage_analyzer_duplicates">Duplicados</string>
+    <string name="storage_analyzer_by_extension">Por Extensión</string>
+    <string name="storage_analyzer_downloads">Descargas</string>
+    <string name="storage_analyzer_top_folders">Carpetas Principales</string>
+    <string name="storage_analyzer_cleanup_report">Informe de Limpieza</string>
+    <string name="storage_analyzer_select_folder">Seleccionar Carpeta</string>
+
+    <!-- Shizuku Manager -->
+    <string name="shizuku_manager_title">Gestor Shizuku</string>
+    <string name="shizuku_manager_status">Estado</string>
+    <string name="shizuku_manager_installed">Shizuku Instalado</string>
+    <string name="shizuku_manager_not_installed">Shizuku No Instalado</string>
+    <string name="shizuku_manager_service_active">Servicio Activo</string>
+    <string name="shizuku_manager_service_inactive">Servicio Inactivo</string>
+    <string name="shizuku_manager_permission_granted">Permiso Concedido</string>
+    <string name="shizuku_manager_permission_denied">Permiso Denegado</string>
+    <string name="shizuku_manager_request_permission">Solicitar Permiso</string>
+    <string name="shizuku_manager_start_service">Iniciar Servicio</string>
+    <string name="shizuku_manager_install_shizuku">Instalar Shizuku</string>
+    <string name="shizuku_manager_connection_log">Registro de Conexión</string>
+
+    <!-- Action Center -->
+    <string name="action_center_title">Centro de Acciones</string>
+    <string name="action_center_enable_app">Habilitar App</string>
+    <string name="action_center_disable_app">Deshabilitar App</string>
+    <string name="action_center_app_ops">AppOps</string>
+    <string name="action_center_open_settings">Abrir Ajustes</string>
+    <string name="action_center_adb_commands">Comandos ADB</string>
+    <string name="action_center_confirm_action">Confirmar Acción</string>
+    <string name="action_center_warning">Advertencia: Esta acción puede afectar el funcionamiento del sistema</string>
+    <string name="action_center_cancel">Cancelar</string>
+    <string name="action_center_execute">Ejecutar</string>
+
+    <!-- Command Center -->
+    <string name="command_center_title">Centro de Comandos</string>
+    <string name="command_center_whitelist">Lista Blanca de Operaciones</string>
+    <string name="command_center_operation_id">ID Operación</string>
+    <string name="command_center_description">Descripción</string>
+    <string name="command_center_parameters">Parámetros</string>
+    <string name="command_center_permissions">Permisos</string>
+    <string name="command_center_risk_level">Nivel de Riesgo</string>
+    <string name="command_center_execution_log">Registro de Ejecución</string>
+    <string name="command_center_low_risk">Bajo</string>
+    <string name="command_center_medium_risk">Medio</string>
+    <string name="command_center_high_risk">Alto</string>
+    <string name="command_center_critical_risk">Crítico</string>
+
+    <!-- History -->
+    <string name="history_title">Historial</string>
+    <string name="history_conversations">Conversaciones</string>
+    <string name="history_operations">Operaciones</string>
+    <string name="history_reports">Informes</string>
+    <string name="history_clear">Limpiar Historial</string>
+    <string name="history_export">Exportar</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Configuración</string>
+    <string name="settings_appearance">Apariencia</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_theme_dark">Oscuro</string>
+    <string name="settings_theme_light">Claro</string>
+    <string name="settings_theme_system">Sistema</string>
+    <string name="settings_ai_provider">Proveedor IA</string>
+    <string name="settings_local_mode">Modo Local</string>
+    <string name="settings_auto_connect">Conexión Automática</string>
+    <string name="settings_notifications">Notificaciones</string>
+    <string name="settings_data_storage">Almacenamiento de Datos</string>
+    <string name="settings_clear_data">Limpiar Datos</string>
+    <string name="settings_about">Acerca de</string>
+    <string name="settings_version">Versión %s</string>
+
+    <!-- Report Generator -->
+    <string name="report_generator_title">Generador de Informes</string>
+    <string name="report_general">Informe General</string>
+    <string name="report_apps">Informe Apps</string>
+    <string name="report_storage">Informe Almacenamiento</string>
+    <string name="report_ram">Informe RAM</string>
+    <string name="report_battery">Informe Batería</string>
+    <string name="report_diagnostics">Diagnóstico Completo</string>
+    <string name="report_changes">Cambios Realizados</string>
+    <string name="report_errors">Errores</string>
+    <string name="report_generate">Generar</string>
+    <string name="report_save">Guardar</string>
+    <string name="report_share">Compartir</string>
+
+    <!-- System Inspector -->
+    <string name="system_inspector_title">Inspector del Sistema</string>
+    <string name="system_inspector_properties">Propiedades del Sistema</string>
+    <string name="system_inspector_services">Servicios</string>
+    <string name="system_inspector_components">Componentes</string>
+    <string name="system_inspector_settings">Configuraciones</string>
+    <string name="system_inspector_processes">Procesos</string>
+    <string name="system_inspector_limitations">Limitaciones Android</string>
+
+    <!-- Common -->
+    <string name="loading">Cargando…</string>
+    <string name="error">Error</string>
+    <string name="retry">Reintentar</string>
+    <string name="ok">Aceptar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="yes">Sí</string>
+    <string name="no">No</string>
+    <string name="save">Guardar</string>
+    <string name="delete">Eliminar</string>
+    <string name="edit">Editar</string>
+    <string name="view">Ver</string>
+    <string name="refresh">Actualizar</string>
+    <string name="search">Buscar</string>
+    <string name="filter">Filtrar</string>
+    <string name="sort">Ordenar</string>
+    <string name="no_data">No hay datos</string>
+    <string name="permission_required">Permiso requerido</string>
+    <string name="operation_success">Operación exitosa</string>
+    <string name="operation_failed">Operación fallida</string>
+</resources>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Graphite Black -->
+    <color name="graphite_900">#FF0D0D0D</color>
+    <color name="graphite_800">#FF1A1A1A</color>
+    <color name="graphite_700">#FF262626</color>
+    <color name="graphite_600">#FF333333</color>
+    <color name="graphite_500">#FF404040</color>
+    <color name="graphite_400">#FF525252</color>
+    <color name="graphite_300">#FF6B6B6B</color>
+    <color name="graphite_200">#FF8C8C8C</color>
+    <color name="graphite_100">#FFB3B3B3</color>
+    <color name="graphite_50">#FFE0E0E0</color>
+
+    <!-- Electric Blue -->
+    <color name="electric_blue_900">#FF002B5C</color>
+    <color name="electric_blue_800">#FF003D7A</color>
+    <color name="electric_blue_700">#FF0052A3</color>
+    <color name="electric_blue_600">#FF0066CC</color>
+    <color name="electric_blue_500">#FF007AFF</color>
+    <color name="electric_blue_400">#FF3399FF</color>
+    <color name="electric_blue_300">#FF66B2FF</color>
+    <color name="electric_blue_200">#FF99CCFF</color>
+    <color name="electric_blue_100">#FFCCE5FF</color>
+    <color name="electric_blue_50">#FFE6F2FF</color>
+
+    <!-- Cyan -->
+    <color name="cyan_900">#FF006064</color>
+    <color name="cyan_800">#FF00838F</color>
+    <color name="cyan_700">#FF00ACC1</color>
+    <color name="cyan_600">#FF26C6DA</color>
+    <color name="cyan_500">#FF4DD0E1</color>
+    <color name="cyan_400">#FF80DEEA</color>
+    <color name="cyan_300">#FFB2EBF2</color>
+    <color name="cyan_200">#FFE0F7FA</color>
+    <color name="cyan_100">#FFF0FAFC</color>
+    <color name="cyan_50">#FFF7FCFD</color>
+
+    <!-- Semantic Colors -->
+    <color name="primary">@color/electric_blue_500</color>
+    <color name="primary_variant">@color/electric_blue_700</color>
+    <color name="secondary">@color/cyan_500</color>
+    <color name="secondary_variant">@color/cyan_700</color>
+    <color name="background">@color/graphite_900</color>
+    <color name="surface">@color/graphite_800</color>
+    <color name="surface_variant">@color/graphite_700</color>
+    <color name="surface_container">@color/graphite_600</color>
+    <color name="error">#FFCF6679</color>
+    <color name="error_container">#FF93000A</color>
+    <color name="on_primary">@color/graphite_900</color>
+    <color name="on_secondary">@color/graphite_900</color>
+    <color name="on_background">@color/graphite_50</color>
+    <color name="on_surface">@color/graphite_50</color>
+    <color name="on_error">@color/graphite_900</color>
+    <color name="outline">@color/graphite_400</color>
+    <color name="outline_variant">@color/graphite_500</color>
+
+    <!-- Status Colors -->
+    <color name="success">#FF4CAF50</color>
+    <color name="warning">#FFFF9800</color>
+    <color name="info">@color/cyan_500</color>
+    <color name="critical">#FFF44336</color>
+
+    <!-- Risk Levels -->
+    <color name="risk_low">@color/success</color>
+    <color name="risk_medium">@color/warning</color>
+    <color name="risk_high">#FFFF5722</color>
+    <color name="risk_critical">@color/critical</color>
+</resources>
