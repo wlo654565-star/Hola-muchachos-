@@ -29,7 +29,7 @@
         <item name="colorOnSurfaceVariant">@color/graphite_200</item>
 
         <!-- Background -->
-        <item name="colorBackground">@color/background</item>
+        <item name="android:colorBackground">@color/background</item>
         <item name="colorOnBackground">@color/on_background</item>
 
         <!-- Error -->
@@ -43,15 +43,10 @@
         <item name="colorOutlineVariant">@color/outline_variant</item>
 
         <!-- Scrim -->
-        <item name="colorScrim">@color/graphite_900</item>
 
         <!-- Shadows -->
-        <item name="colorShadow">@color/graphite_900</item>
 
         <!-- Inverse Colors -->
-        <item name="colorInverseSurface">@color/graphite_50</item>
-        <item name="colorInverseOnSurface">@color/graphite_900</item>
-        <item name="colorInversePrimary">@color/electric_blue_700</item>
 
         <!-- Typography -->
         <item name="android:textColorPrimary">@color/on_background</item>
@@ -96,22 +91,22 @@
         <item name="colorPrimaryVariant">@color/primary_variant</item>
         <item name="colorSecondary">@color/secondary</item>
         <item name="colorSurface">@color/surface</item>
-        <item name="colorBackground">@color/background</item>
+        <item name="android:colorBackground">@color/background</item>
         <item name="android:windowBackground">@color/surface</item>
     </style>
 
     <!-- Shape Appearances -->
-    <style name="ShapeAppearance.ShizukuAIOperator.Small" parent="ShapeAppearance.Material3.Small">
+    <style name="ShapeAppearance.ShizukuAIOperator.Small" parent="ShapeAppearance.Material3.Corner.Small">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">8dp</item>
     </style>
 
-    <style name="ShapeAppearance.ShizukuAIOperator.Medium" parent="ShapeAppearance.Material3.Medium">
+    <style name="ShapeAppearance.ShizukuAIOperator.Medium" parent="ShapeAppearance.Material3.Corner.Medium">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">16dp</item>
     </style>
 
-    <style name="ShapeAppearance.ShizukuAIOperator.Large" parent="ShapeAppearance.Material3.Large">
+    <style name="ShapeAppearance.ShizukuAIOperator.Large" parent="ShapeAppearance.Material3.Corner.Large">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">24dp</item>
     </style>
@@ -121,7 +116,7 @@
         <item name="shapeAppearance">@style/ShapeAppearance.ShizukuAIOperator.BottomSheet</item>
     </style>
 
-    <style name="ShapeAppearance.ShizukuAIOperator.BottomSheet" parent="ShapeAppearance.Material3.BottomSheet">
+    <style name="ShapeAppearance.ShizukuAIOperator.BottomSheet" parent="ShapeAppearance.Material3.Corner.ExtraLarge">
         <item name="cornerFamilyTopLeft">rounded</item>
         <item name="cornerFamilyTopRight">rounded</item>
         <item name="cornerSizeTopLeft">24dp</item>

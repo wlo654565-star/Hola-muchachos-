@@ -1,7 +1,6 @@
 package com.shizuku.aioperator.domain.repository
 
 import com.shizuku.aioperator.domain.model.ActionReference
-import com.shizuku.aioperator.domain.model.OperationDefinition
 import com.shizuku.aioperator.domain.model.RiskLevel
 import kotlinx.coroutines.flow.Flow
 

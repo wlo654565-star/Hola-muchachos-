@@ -6,7 +6,6 @@ import com.shizuku.aioperator.domain.model.readEnumOrDefault
 import com.shizuku.aioperator.domain.model.readMapOrEmpty
 import com.shizuku.aioperator.domain.model.writeEnum
 
-import com.shizuku.aioperator.domain.model.Report
 import kotlinx.coroutines.flow.Flow
 
 interface ReportRepository {
