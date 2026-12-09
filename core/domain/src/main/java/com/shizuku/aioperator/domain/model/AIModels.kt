@@ -16,7 +16,7 @@ data class ChatMessage(
 
     constructor(parcel: Parcel) : this(
         id = parcel.readString() ?: "",
-        role = parcel.readParcelable(MessageRole::class.java.classLoader) ?: MessageRole.USER,
+        role = parcel.readEnumOrDefault(MessageRole.USER),
         content = parcel.readString() ?: "",
         timestamp = parcel.readLong(),
         metadata = parcel.readParcelable(MessageMetadata::class.java.classLoader) ?: MessageMetadata(),
@@ -25,7 +25,7 @@ data class ChatMessage(
 
     override fun writeToParcel(parcel: Parcel, flags: Int) {
         parcel.writeString(id)
-        parcel.writeParcelable(role, flags)
+        parcel.writeEnum(role)
         parcel.writeString(content)
         parcel.writeLong(timestamp)
         parcel.writeParcelable(metadata, flags)
@@ -62,8 +62,8 @@ data class MessageMetadata(
 ) : Parcelable {
 
     constructor(parcel: Parcel) : this(
-        intent = parcel.readParcelable(IntentType::class.java.classLoader) ?: IntentType.UNKNOWN,
-        entities = parcel.readHashMap(String::class.java, String::class.java.classLoader) ?: emptyMap(),
+        intent = parcel.readEnumOrDefault(IntentType.UNKNOWN),
+        entities = parcel.readMapOrEmpty(String::class.java.classLoader),
         actions = parcel.createTypedArrayList(ActionReference.CREATOR) ?: emptyList(),
         confidence = parcel.readFloat(),
         processingTime = parcel.readLong(),
@@ -72,7 +72,7 @@ data class MessageMetadata(
     )
 
     override fun writeToParcel(parcel: Parcel, flags: Int) {
-        parcel.writeParcelable(intent, flags)
+        parcel.writeEnum(intent)
         parcel.writeMap(entities)
         parcel.writeTypedList(actions)
         parcel.writeFloat(confidence)
@@ -125,19 +125,19 @@ data class ActionReference(
     constructor(parcel: Parcel) : this(
         operationId = parcel.readString() ?: "",
         description = parcel.readString() ?: "",
-        parameters = parcel.readHashMap(String::class.java, String::class.java.classLoader) ?: emptyMap(),
-        riskLevel = parcel.readParcelable(RiskLevel::class.java.classLoader) ?: RiskLevel.LOW,
+        parameters = parcel.readMapOrEmpty(String::class.java.classLoader),
+        riskLevel = parcel.readEnumOrDefault(RiskLevel.LOW),
         requiresConfirmation = parcel.readInt() != 0,
-        status = parcel.readParcelable(ActionStatus::class.java.classLoader) ?: ActionStatus.PENDING
+        status = parcel.readEnumOrDefault(ActionStatus.PENDING)
     )
 
     override fun writeToParcel(parcel: Parcel, flags: Int) {
         parcel.writeString(operationId)
         parcel.writeString(description)
         parcel.writeMap(parameters)
-        parcel.writeParcelable(riskLevel, flags)
+        parcel.writeEnum(riskLevel)
         parcel.writeInt(if (requiresConfirmation) 1 else 0)
-        parcel.writeParcelable(status, flags)
+        parcel.writeEnum(status)
     }
 
     override fun describeContents(): Int = 0
@@ -184,7 +184,7 @@ data class AIProvider(
     constructor(parcel: Parcel) : this(
         id = parcel.readString() ?: "",
         name = parcel.readString() ?: "",
-        type = parcel.readParcelable(ProviderType::class.java.classLoader) ?: ProviderType.LOCAL,
+        type = parcel.readEnumOrDefault(ProviderType.LOCAL),
         endpoint = parcel.readString() ?: "",
         apiKey = parcel.readString() ?: "",
         model = parcel.readString() ?: "",
@@ -197,7 +197,7 @@ data class AIProvider(
     override fun writeToParcel(parcel: Parcel, flags: Int) {
         parcel.writeString(id)
         parcel.writeString(name)
-        parcel.writeParcelable(type, flags)
+        parcel.writeEnum(type)
         parcel.writeString(endpoint)
         parcel.writeString(apiKey)
         parcel.writeString(model)
@@ -239,13 +239,13 @@ data class ProviderCapability(
     constructor(parcel: Parcel) : this(
         name = parcel.readString() ?: "",
         description = parcel.readString() ?: "",
-        supportedIntents = parcel.createTypedArrayList(IntentType::class.java.classLoader) ?: emptyList()
+        supportedIntents = parcel.createStringArrayList()?.mapNotNull { value -> runCatching { IntentType.valueOf(value) }.getOrNull() } ?: emptyList()
     )
 
     override fun writeToParcel(parcel: Parcel, flags: Int) {
         parcel.writeString(name)
         parcel.writeString(description)
-        parcel.writeTypedList(supportedIntents)
+        parcel.writeStringList(supportedIntents.map { it.name })
     }
 
     override fun describeContents(): Int = 0

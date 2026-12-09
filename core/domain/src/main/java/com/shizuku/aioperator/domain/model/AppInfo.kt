@@ -50,7 +50,7 @@ data class AppInfo(
         flags = parcel.readInt(),
         signatures = parcel.createStringArrayList() ?: emptyList(),
         installerPackageName = parcel.readString(),
-        category = parcel.readParcelable(AppCategory::class.java.classLoader) ?: AppCategory.OTHER
+        category = parcel.readEnumOrDefault(AppCategory.OTHER)
     )
 
     override fun writeToParcel(parcel: Parcel, flags: Int) {
@@ -74,7 +74,7 @@ data class AppInfo(
         parcel.writeInt(flags)
         parcel.writeStringList(signatures)
         parcel.writeString(installerPackageName)
-        parcel.writeParcelable(category, flags)
+        parcel.writeEnum(category)
     }
 
     override fun describeContents(): Int = 0

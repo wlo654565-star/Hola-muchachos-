@@ -68,14 +68,14 @@ data class SystemInfo(
         freeStorage = parcel.readLong(),
         usedStorage = parcel.readLong(),
         batteryLevel = parcel.readInt(),
-        batteryStatus = parcel.readParcelable(BatteryStatus::class.java.classLoader) ?: BatteryStatus.UNKNOWN,
-        batteryHealth = parcel.readParcelable(BatteryHealth::class.java.classLoader) ?: BatteryHealth.UNKNOWN,
+        batteryStatus = parcel.readEnumOrDefault(BatteryStatus.UNKNOWN),
+        batteryHealth = parcel.readEnumOrDefault(BatteryHealth.UNKNOWN),
         batteryTechnology = parcel.readString() ?: "",
         batteryTemperature = parcel.readFloat(),
         batteryVoltage = parcel.readInt(),
         batteryCapacity = parcel.readInt(),
         isCharging = parcel.readInt() != 0,
-        chargingType = parcel.readParcelable(ChargingType::class.java.classLoader) ?: ChargingType.NONE,
+        chargingType = parcel.readEnumOrDefault(ChargingType.NONE),
         screenResolution = parcel.readString() ?: "",
         screenDensity = parcel.readInt(),
         screenRefreshRate = parcel.readFloat(),
@@ -84,7 +84,7 @@ data class SystemInfo(
         bootTime = parcel.readLong(),
         timezone = parcel.readString() ?: "",
         locale = parcel.readString() ?: "",
-        shizukuStatus = parcel.readParcelable(ShizukuStatus::class.java.classLoader) ?: ShizukuStatus.DISCONNECTED
+        shizukuStatus = parcel.readEnumOrDefault(ShizukuStatus.DISCONNECTED)
     )
 
     override fun writeToParcel(parcel: Parcel, flags: Int) {
@@ -109,14 +109,14 @@ data class SystemInfo(
         parcel.writeLong(freeStorage)
         parcel.writeLong(usedStorage)
         parcel.writeInt(batteryLevel)
-        parcel.writeParcelable(batteryStatus, flags)
-        parcel.writeParcelable(batteryHealth, flags)
+        parcel.writeEnum(batteryStatus)
+        parcel.writeEnum(batteryHealth)
         parcel.writeString(batteryTechnology)
         parcel.writeFloat(batteryTemperature)
         parcel.writeInt(batteryVoltage)
         parcel.writeInt(batteryCapacity)
         parcel.writeInt(if (isCharging) 1 else 0)
-        parcel.writeParcelable(chargingType, flags)
+        parcel.writeEnum(chargingType)
         parcel.writeString(screenResolution)
         parcel.writeInt(screenDensity)
         parcel.writeFloat(screenRefreshRate)
@@ -125,7 +125,7 @@ data class SystemInfo(
         parcel.writeLong(bootTime)
         parcel.writeString(timezone)
         parcel.writeString(locale)
-        parcel.writeParcelable(shizukuStatus, flags)
+        parcel.writeEnum(shizukuStatus)
     }
 
     override fun describeContents(): Int = 0

@@ -2,6 +2,8 @@ package com.shizuku.aioperator.domain.repository
 
 import android.os.Parcel
 import android.os.Parcelable
+import com.shizuku.aioperator.domain.model.readEnumOrDefault
+import com.shizuku.aioperator.domain.model.writeEnum
 
 import com.shizuku.aioperator.domain.model.AIProvider
 import com.shizuku.aioperator.domain.model.AIResponse
@@ -66,10 +68,10 @@ data class OperationDefinition(
         id = parcel.readString() ?: "",
         name = parcel.readString() ?: "",
         description = parcel.readString() ?: "",
-        category = parcel.readParcelable(OperationCategory::class.java.classLoader) ?: OperationCategory.QUERY,
+        category = parcel.readEnumOrDefault(OperationCategory.QUERY),
         parameters = parcel.createTypedArrayList(OperationParameter.CREATOR) ?: emptyList(),
         requiredPermissions = parcel.createStringArrayList() ?: emptyList(),
-        riskLevel = parcel.readParcelable(com.shizuku.aioperator.domain.model.RiskLevel::class.java.classLoader) ?: com.shizuku.aioperator.domain.model.RiskLevel.LOW,
+        riskLevel = parcel.readEnumOrDefault(com.shizuku.aioperator.domain.model.RiskLevel.LOW),
         requiresConfirmation = parcel.readInt() != 0,
         isEnabled = parcel.readInt() != 0,
         estimatedDuration = parcel.readLong(),
@@ -80,10 +82,10 @@ data class OperationDefinition(
         parcel.writeString(id)
         parcel.writeString(name)
         parcel.writeString(description)
-        parcel.writeParcelable(category, flags)
+        parcel.writeEnum(category)
         parcel.writeTypedList(parameters)
         parcel.writeStringList(requiredPermissions)
-        parcel.writeParcelable(riskLevel, flags)
+        parcel.writeEnum(riskLevel)
         parcel.writeInt(if (requiresConfirmation) 1 else 0)
         parcel.writeInt(if (isEnabled) 1 else 0)
         parcel.writeLong(estimatedDuration)
@@ -124,7 +126,7 @@ data class OperationParameter(
 
     constructor(parcel: Parcel) : this(
         name = parcel.readString() ?: "",
-        type = parcel.readParcelable(ParameterType::class.java.classLoader) ?: ParameterType.STRING,
+        type = parcel.readEnumOrDefault(ParameterType.STRING),
         description = parcel.readString() ?: "",
         isRequired = parcel.readInt() != 0,
         defaultValue = parcel.readString(),
@@ -134,7 +136,7 @@ data class OperationParameter(
 
     override fun writeToParcel(parcel: Parcel, flags: Int) {
         parcel.writeString(name)
-        parcel.writeParcelable(type, flags)
+        parcel.writeEnum(type)
         parcel.writeString(description)
         parcel.writeInt(if (isRequired) 1 else 0)
         parcel.writeString(defaultValue)

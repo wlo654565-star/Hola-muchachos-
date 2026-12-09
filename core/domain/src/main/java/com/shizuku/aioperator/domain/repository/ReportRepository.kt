@@ -2,6 +2,9 @@ package com.shizuku.aioperator.domain.repository
 
 import android.os.Parcel
 import android.os.Parcelable
+import com.shizuku.aioperator.domain.model.readEnumOrDefault
+import com.shizuku.aioperator.domain.model.readMapOrEmpty
+import com.shizuku.aioperator.domain.model.writeEnum
 
 import com.shizuku.aioperator.domain.model.Report
 import kotlinx.coroutines.flow.Flow
@@ -32,7 +35,7 @@ data class Report(
 
     constructor(parcel: Parcel) : this(
         id = parcel.readString() ?: "",
-        type = parcel.readParcelable(ReportType::class.java.classLoader) ?: ReportType.GENERAL,
+        type = parcel.readEnumOrDefault(ReportType.GENERAL),
         title = parcel.readString() ?: "",
         summary = parcel.readString() ?: "",
         content = parcel.readString() ?: "",
@@ -44,7 +47,7 @@ data class Report(
 
     override fun writeToParcel(parcel: Parcel, flags: Int) {
         parcel.writeString(id)
-        parcel.writeParcelable(type, flags)
+        parcel.writeEnum(type)
         parcel.writeString(title)
         parcel.writeString(summary)
         parcel.writeString(content)
@@ -131,8 +134,8 @@ data class ReportSection(
     constructor(parcel: Parcel) : this(
         title = parcel.readString() ?: "",
         content = parcel.readString() ?: "",
-        type = parcel.readParcelable(SectionType::class.java.classLoader) ?: SectionType.TEXT,
-        data = parcel.readHashMap(String::class.java, String::class.java.classLoader) ?: emptyMap(),
+        type = parcel.readEnumOrDefault(SectionType.TEXT),
+        data = parcel.readMapOrEmpty(String::class.java.classLoader),
         order = parcel.readInt()
     )
 

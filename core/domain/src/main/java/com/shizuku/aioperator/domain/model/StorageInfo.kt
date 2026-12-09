@@ -38,7 +38,7 @@ data class StorageInfo(
         folders = parcel.createTypedArrayList(FolderInfo.CREATOR) ?: emptyList(),
         largeFiles = parcel.createTypedArrayList(FileInfo.CREATOR) ?: emptyList(),
         duplicateGroups = parcel.createTypedArrayList(DuplicateGroup.CREATOR) ?: emptyList(),
-        extensionStats = parcel.readHashMap(String::class.java, ExtensionStat::class.java.classLoader) ?: emptyMap(),
+        extensionStats = parcel.readMapOrEmpty(ExtensionStat::class.java.classLoader),
         scanTime = parcel.readLong(),
         scanDuration = parcel.readLong()
     )
