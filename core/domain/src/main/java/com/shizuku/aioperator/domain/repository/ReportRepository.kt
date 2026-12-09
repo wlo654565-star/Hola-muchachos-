@@ -142,7 +142,7 @@ data class ReportSection(
     override fun writeToParcel(parcel: Parcel, flags: Int) {
         parcel.writeString(title)
         parcel.writeString(content)
-        parcel.writeParcelable(type, flags)
+        parcel.writeEnum(type)
         parcel.writeMap(data)
         parcel.writeInt(order)
     }
