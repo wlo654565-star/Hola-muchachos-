@@ -25,18 +25,26 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-          cache: 'gradle'
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
         with:
           packages: 'platform-tools platforms;android-34 build-tools;34.0.0'
 
-      - name: Grant execute permission for gradlew
-        run: chmod +x ./gradlew
+      - name: Install Gradle 8.5
+        shell: bash
+        run: |
+          set -euo pipefail
+          GRADLE_ZIP="$RUNNER_TEMP/gradle-8.5-bin.zip"
+          curl --fail --location --retry 3 --retry-delay 2 \
+            https://services.gradle.org/distributions/gradle-8.5-bin.zip \
+            --output "$GRADLE_ZIP"
+          unzip -q "$GRADLE_ZIP" -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/gradle-8.5/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/gradle-8.5/bin/gradle" --version
 
       - name: Build Debug APK
-        run: ./gradlew assembleDebug --no-daemon --stacktrace
+        run: gradle assembleDebug --no-daemon --stacktrace
 
       - name: Verify APK exists
         run: |
@@ -61,8 +69,8 @@ jobs:
       - name: Upload APK info
         run: |
           APK_PATH="app/build/outputs/apk/debug/app-debug.apk"
-          echo "## APK Build Info" >> $GITHUB_STEP_SUMMARY
-          echo "- **File**: app-debug.apk" >> $GITHUB_STEP_SUMMARY
-          echo "- **Size**: $(ls -lh "$APK_PATH" | awk '{print $5}')" >> $GITHUB_STEP_SUMMARY
-          echo "- **SHA256**: $(sha256sum "$APK_PATH" | awk '{print $1}')" >> $GITHUB_STEP_SUMMARY
-          echo "- **Build Date**: $(date -u)" >> $GITHUB_STEP_SUMMARY
+          echo "## APK Build Info" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **File**: app-debug.apk" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Size**: $(ls -lh "$APK_PATH" | awk '{print $5}')" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **SHA256**: $(sha256sum "$APK_PATH" | awk '{print $1}')" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Build Date**: $(date -u)" >> "$GITHUB_STEP_SUMMARY"
