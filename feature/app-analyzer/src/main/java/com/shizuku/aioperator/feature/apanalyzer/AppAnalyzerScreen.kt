@@ -216,7 +216,7 @@ fun AppListItem(app: AppInfo, onClick: () -> Unit) {
                             modifier = Modifier.height(20.dp)
                         )
                     } else if (app.isSystemApp) {
-                        Chip(
+                        androidx.compose.material3.AssistChip(
                             onClick = { /* No action */ },
                             label = { Text("Sistema", fontSize = 10.sp, color = colors.secondary) },
                             colors = androidx.compose.material3.AssistChipDefaults.assistChipColors(containerColor = colors.secondaryContainer),
