@@ -1,0 +1,7 @@
+<resources>
+    <string name="system_inspector_title">Inspector del Sistema</string>
+    <string name="system_inspector_properties">Propiedades del Sistema</string>
+    <string name="system_inspector_processes">Procesos</string>
+    <string name="system_inspector_services">Servicios</string>
+    <string name="system_inspector_limitations">Limitaciones Android</string>
+</resources>

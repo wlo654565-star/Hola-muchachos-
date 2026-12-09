@@ -90,7 +90,7 @@ fun ReportGeneratorScreen(
                         Icon(Icons.Default.Description, contentDescription = null, tint = colors.primary)
                     }
                     androidx.compose.foundation.layout.Column {
-                        Text(text = stringResource(com.shizuku.aioperator.R.string.report_generator_title), fontSize = 20.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, color = colors.onSurface)
+                        Text(text = stringResource(com.shizuku.aioperator.feature.reportgenerator.R.string.report_generator_title), fontSize = 20.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, color = colors.onSurface)
                         Text(text = "Genera informes del estado del sistema", fontSize = 12.sp, color = colors.onSurfaceVariant)
                     }
                 }

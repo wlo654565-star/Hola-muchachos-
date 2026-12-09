@@ -1,0 +1,5 @@
+<resources>
+    <string name="ai_operator_title">AI Operator</string>
+    <string name="ai_operator_no_connection">Sin conexión a IA externa. Usando modo local.</string>
+    <string name="ai_operator_hint">Escribe tu instrucción…</string>
+</resources>

@@ -76,7 +76,7 @@ fun DashboardScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = stringResource(com.shizuku.aioperator.R.string.dashboard_title),
+                    text = stringResource(com.shizuku.aioperator.feature.dashboard.R.string.dashboard_title),
                     fontSize = 24.sp,
                     fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
                     color = colors.onBackground
@@ -84,7 +84,7 @@ fun DashboardScreen(
                 IconButton(onClick = { viewModel.loadData(true) }) {
                     Icon(
                         imageVector = Icons.Default.Refresh,
-                        contentDescription = stringResource(com.shizuku.aioperator.R.string.refresh),
+                        contentDescription = stringResource(com.shizuku.aioperator.feature.dashboard.R.string.refresh),
                         tint = colors.primary
                     )
                 }
@@ -92,7 +92,7 @@ fun DashboardScreen(
 
             // Shizuku Status Card
             StatusCard(
-                title = stringResource(com.shizuku.aioperator.R.string.dashboard_shizuku_status),
+                title = stringResource(com.shizuku.aioperator.feature.dashboard.R.string.dashboard_shizuku_status),
                 status = shizukuStatus,
                 icon = { Icon(Icons.Default.Security, contentDescription = null, tint = colors.primary) },
                 onActionClick = { /* Navigate to Shizuku Manager */ }
@@ -111,14 +111,14 @@ fun DashboardScreen(
                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         StatCard(
-                            title = stringResource(com.shizuku.aioperator.R.string.dashboard_ram_available),
+                            title = stringResource(com.shizuku.aioperator.feature.dashboard.R.string.dashboard_ram_available),
                             value = systemInfo.getOrNull()?.formattedAvailableRam ?: "--",
                             subtitle = "${systemInfo.getOrNull()?.ramUsagePercent?.let { String.format("%.1f%% usado", it) } ?: "--"}",
                             icon = { Icon(Icons.Default.Memory, contentDescription = null, tint = colors.secondary) },
                             color = colors.secondaryContainer
                         )
                         StatCard(
-                            title = stringResource(com.shizuku.aioperator.R.string.dashboard_storage),
+                            title = stringResource(com.shizuku.aioperator.feature.dashboard.R.string.dashboard_storage),
                             value = systemInfo.getOrNull()?.formattedFreeStorage ?: "--",
                             subtitle = "${systemInfo.getOrNull()?.storageUsagePercent?.let { String.format("%.1f%% usado", it) } ?: "--"} libre",
                             icon = { Icon(Icons.Default.Storage, contentDescription = null, tint = colors.tertiary) },
@@ -133,7 +133,7 @@ fun DashboardScreen(
                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         StatCard(
-                            title = stringResource(com.shizuku.aioperator.R.string.dashboard_battery),
+                            title = stringResource(com.shizuku.aioperator.feature.dashboard.R.string.dashboard_battery),
                             value = "${systemInfo.getOrNull()?.batteryLevel ?: 0}%",
                             subtitle = systemInfo.getOrNull()?.batteryStatus?.name ?: "--",
                             icon = { Icon(Icons.Default.BatteryFull, contentDescription = null, tint = colors.primary) },

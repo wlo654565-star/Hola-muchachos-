@@ -71,13 +71,13 @@ fun StorageAnalyzerScreen(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(text = stringResource(com.shizuku.aioperator.R.string.storage_analyzer_title), fontSize = 20.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, color = colors.onSurface)
+                Text(text = stringResource(com.shizuku.aioperator.feature.storageanalyzer.R.string.storage_analyzer_title), fontSize = 20.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, color = colors.onSurface)
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     androidx.compose.material3.TextButton(onClick = { viewModel.scanDownloads() }, enabled = !isScanning) {
-                        Text(stringResource(com.shizuku.aioperator.R.string.storage_analyzer_downloads))
+                        Text(stringResource(com.shizuku.aioperator.feature.storageanalyzer.R.string.storage_analyzer_downloads))
                     }
                     IconButton(onClick = { viewModel.loadVolumes() }, enabled = !isScanning) {
                         Icon(Icons.Default.Refresh, contentDescription = "Actualizar", tint = colors.primary)

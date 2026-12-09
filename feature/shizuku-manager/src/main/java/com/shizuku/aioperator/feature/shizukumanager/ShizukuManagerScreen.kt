@@ -89,7 +89,7 @@ fun ShizukuManagerScreen(
                         Icon(Icons.Default.Security, contentDescription = null, tint = colors.primary)
                     }
                     androidx.compose.foundation.layout.Column {
-                        Text(text = stringResource(com.shizuku.aioperator.R.string.shizuku_manager_title), fontSize = 20.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, color = colors.onSurface)
+                        Text(text = stringResource(com.shizuku.aioperator.feature.shizukumanager.R.string.shizuku_manager_title), fontSize = 20.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, color = colors.onSurface)
                         Text(text = "Gestión de conexión Shizuku", fontSize = 12.sp, color = colors.onSurfaceVariant)
                     }
                 }

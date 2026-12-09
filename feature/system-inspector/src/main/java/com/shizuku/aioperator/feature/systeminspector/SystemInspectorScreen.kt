@@ -83,7 +83,7 @@ fun SystemInspectorScreen(
                         Icon(Icons.Default.BugReport, contentDescription = null, tint = colors.primary)
                     }
                     androidx.compose.foundation.layout.Column {
-                        Text(text = stringResource(com.shizuku.aioperator.R.string.system_inspector_title), fontSize = 20.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, color = colors.onSurface)
+                        Text(text = stringResource(com.shizuku.aioperator.feature.systeminspector.R.string.system_inspector_title), fontSize = 20.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, color = colors.onSurface)
                         Text(text = "Inspector del sistema y propiedades", fontSize = 12.sp, color = colors.onSurfaceVariant)
                     }
                 }
@@ -155,7 +155,7 @@ fun PropertiesCard(properties: Map<String, String>) {
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text(text = stringResource(com.shizuku.aioperator.R.string.system_inspector_properties), fontSize = 16.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium, color = colors.onSurface)
+                Text(text = stringResource(com.shizuku.aioperator.feature.systeminspector.R.string.system_inspector_properties), fontSize = 16.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium, color = colors.onSurface)
                 Text(text = "${properties.size} propiedades", fontSize = 12.sp, color = colors.onSurfaceVariant)
             }
             androidx.compose.foundation.layout.LazyColumn(
@@ -195,7 +195,7 @@ fun ProcessesCard(processes: List<ProcessInfo>) {
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text(text = stringResource(com.shizuku.aioperator.R.string.system_inspector_processes), fontSize = 16.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium, color = colors.onSurface)
+                Text(text = stringResource(com.shizuku.aioperator.feature.systeminspector.R.string.system_inspector_processes), fontSize = 16.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium, color = colors.onSurface)
                 Text(text = "${processes.size} procesos", fontSize = 12.sp, color = colors.onSurfaceVariant)
             }
             androidx.compose.foundation.layout.LazyColumn(
@@ -244,7 +244,7 @@ fun ServicesCard(services: List<ServiceInfo>) {
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text(text = stringResource(com.shizuku.aioperator.R.string.system_inspector_services), fontSize = 16.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium, color = colors.onSurface)
+                Text(text = stringResource(com.shizuku.aioperator.feature.systeminspector.R.string.system_inspector_services), fontSize = 16.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium, color = colors.onSurface)
                 Text(text = "${services.size} servicios", fontSize = 12.sp, color = colors.onSurfaceVariant)
             }
             androidx.compose.foundation.layout.LazyColumn(
@@ -302,7 +302,7 @@ fun LimitationsCard() {
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Text(text = stringResource(com.shizuku.aioperator.R.string.system_inspector_limitations), fontSize = 16.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium, color = colors.onSurface)
+            Text(text = stringResource(com.shizuku.aioperator.feature.systeminspector.R.string.system_inspector_limitations), fontSize = 16.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium, color = colors.onSurface)
             androidx.compose.foundation.layout.Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 LimitationItem(
                     title = "Acceso a archivos del sistema",

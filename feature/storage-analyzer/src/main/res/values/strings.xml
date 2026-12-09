@@ -1,0 +1,4 @@
+<resources>
+    <string name="storage_analyzer_title">Analizador de Almacenamiento</string>
+    <string name="storage_analyzer_downloads">Descargas</string>
+</resources>

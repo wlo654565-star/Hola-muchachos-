@@ -78,7 +78,7 @@ fun SystemMonitorScreen(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(text = stringResource(com.shizuku.aioperator.R.string.system_monitor_title), fontSize = 20.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, color = colors.onSurface)
+                Text(text = stringResource(com.shizuku.aioperator.feature.systemmonitor.R.string.system_monitor_title), fontSize = 20.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, color = colors.onSurface)
                 IconButton(onClick = { viewModel.refreshAll() }, enabled = !isRefreshing) {
                     Icon(Icons.Default.Refresh, contentDescription = "Actualizar", tint = colors.primary)
                 }
@@ -95,7 +95,7 @@ fun SystemMonitorScreen(
             item {
                 ramInfo.onSuccess { ram ->
                     StatCard(
-                        title = stringResource(com.shizuku.aioperator.R.string.system_monitor_ram_total),
+                        title = stringResource(com.shizuku.aioperator.feature.systemmonitor.R.string.system_monitor_ram_total),
                         value = ram.formattedTotalRam,
                         subtitle = "Disponible: ${ram.formattedAvailableRam} (${String.format("%.1f", ram.usagePercent)}% usado)",
                         icon = { Icon(Icons.Default.Memory, contentDescription = null, tint = colors.secondary) },
@@ -109,7 +109,7 @@ fun SystemMonitorScreen(
             item {
                 cpuInfo.onSuccess { cpu ->
                     StatCard(
-                        title = stringResource(com.shizuku.aioperator.R.string.system_monitor_cpu_info),
+                        title = stringResource(com.shizuku.aioperator.feature.systemmonitor.R.string.system_monitor_cpu_info),
                         value = "${cpu.cores} núcleos • ${cpu.governor}",
                         subtitle = "Freq: ${cpu.formattedMaxFreq} max • Uso: ${String.format("%.1f", cpu.cpuUsagePercent)}% • Temp: ${String.format("%.1f", cpu.temperature)}°C",
                         icon = { Icon(Icons.Default.DeveloperBoard, contentDescription = null, tint = colors.tertiary) },
@@ -123,7 +123,7 @@ fun SystemMonitorScreen(
             item {
                 batteryInfo.onSuccess { battery ->
                     StatCard(
-                        title = stringResource(com.shizuku.aioperator.R.string.system_monitor_battery_level),
+                        title = stringResource(com.shizuku.aioperator.feature.systemmonitor.R.string.system_monitor_battery_level),
                         value = "${battery.level}%",
                         subtitle = "${battery.status.name} • ${battery.health.name} • ${battery.formattedTemperature} • ${battery.formattedVoltage}",
                         icon = { Icon(Icons.Default.BatteryFull, contentDescription = null, tint = colors.primary) },
@@ -137,7 +137,7 @@ fun SystemMonitorScreen(
             item {
                 systemInfo.onSuccess { info ->
                     StatCard(
-                        title = stringResource(com.shizuku.aioperator.R.string.system_monitor_storage_total),
+                        title = stringResource(com.shizuku.aioperator.feature.systemmonitor.R.string.system_monitor_storage_total),
                         value = info.formattedTotalStorage,
                         subtitle = "Libre: ${info.formattedFreeStorage} (${String.format("%.1f", info.storageUsagePercent)}% usado)",
                         icon = { Icon(Icons.Default.Storage, contentDescription = null, tint = colors.secondary) },
@@ -151,7 +151,7 @@ fun SystemMonitorScreen(
             item {
                 systemInfo.onSuccess { info ->
                     InfoCard(
-                        title = stringResource(com.shizuku.aioperator.R.string.system_monitor_device_info),
+                        title = stringResource(com.shizuku.aioperator.feature.systemmonitor.R.string.system_monitor_device_info),
                         icon = { Icon(Icons.Default.Info, contentDescription = null, tint = colors.primary) },
                         items = listOf(
                             "Modelo" to "${info.deviceBrand} ${info.deviceModel}",

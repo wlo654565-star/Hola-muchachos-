@@ -1,0 +1,13 @@
+<resources>
+    <string name="settings_title">Configuración</string>
+    <string name="settings_version">Versión %s</string>
+    <string name="settings_appearance">Apariencia</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_ai_provider">Proveedor IA</string>
+    <string name="settings_local_mode">Modo Local</string>
+    <string name="settings_auto_connect">Conexión Automática</string>
+    <string name="settings_notifications">Notificaciones</string>
+    <string name="settings_data_storage">Almacenamiento de Datos</string>
+    <string name="settings_clear_data">Limpiar Datos</string>
+    <string name="settings_about">Acerca de</string>
+</resources>

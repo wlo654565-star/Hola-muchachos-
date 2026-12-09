@@ -91,8 +91,8 @@ fun ActionCenterScreen(
                         Icon(Icons.Default.PlayCircle, contentDescription = null, tint = colors.primary)
                     }
                     androidx.compose.foundation.layout.Column {
-                        Text(text = stringResource(com.shizuku.aioperator.R.string.action_center_title), fontSize = 20.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, color = colors.onSurface)
-                        Text(text = stringResource(com.shizuku.aioperator.R.string.action_center_warning), fontSize = 12.sp, color = colors.warning)
+                        Text(text = stringResource(com.shizuku.aioperator.feature.actioncenter.R.string.action_center_title), fontSize = 20.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, color = colors.onSurface)
+                        Text(text = stringResource(com.shizuku.aioperator.feature.actioncenter.R.string.action_center_warning), fontSize = 12.sp, color = colors.warning)
                     }
                 }
             }

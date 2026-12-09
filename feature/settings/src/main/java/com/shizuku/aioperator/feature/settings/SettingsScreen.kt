@@ -93,8 +93,8 @@ fun SettingsScreen(
                         Icon(Icons.Default.Settings, contentDescription = null, tint = colors.primary)
                     }
                     androidx.compose.foundation.layout.Column {
-                        Text(text = stringResource(com.shizuku.aioperator.R.string.settings_title), fontSize = 20.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, color = colors.onSurface)
-                        Text(text = stringResource(com.shizuku.aioperator.R.string.settings_version, "1.0.0"), fontSize = 12.sp, color = colors.onSurfaceVariant)
+                        Text(text = stringResource(com.shizuku.aioperator.feature.settings.R.string.settings_title), fontSize = 20.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, color = colors.onSurface)
+                        Text(text = stringResource(com.shizuku.aioperator.feature.settings.R.string.settings_version, "1.0.0"), fontSize = 12.sp, color = colors.onSurfaceVariant)
                     }
                 }
             }
@@ -109,11 +109,11 @@ fun SettingsScreen(
             // Appearance
             item {
                 SectionCard(
-                    title = stringResource(com.shizuku.aioperator.R.string.settings_appearance),
+                    title = stringResource(com.shizuku.aioperator.feature.settings.R.string.settings_appearance),
                     icon = { Icon(Icons.Default.Palette, contentDescription = null, tint = colors.primary) }
                 ) {
                     SettingRow(
-                        title = stringResource(com.shizuku.aioperator.R.string.settings_theme),
+                        title = stringResource(com.shizuku.aioperator.feature.settings.R.string.settings_theme),
                         subtitle = "Seleccionar tema de la app",
                         trailing = {
                             ThemeSelector(currentTheme = theme, onThemeChange = { viewModel.setTheme(it) })
@@ -125,11 +125,11 @@ fun SettingsScreen(
             // AI Provider
             item {
                 SectionCard(
-                    title = stringResource(com.shizuku.aioperator.R.string.settings_ai_provider),
+                    title = stringResource(com.shizuku.aioperator.feature.settings.R.string.settings_ai_provider),
                     icon = { Icon(Icons.Default.SmartToy, contentDescription = null, tint = colors.secondary) }
                 ) {
                     SettingRow(
-                        title = stringResource(com.shizuku.aioperator.R.string.settings_local_mode),
+                        title = stringResource(com.shizuku.aioperator.feature.settings.R.string.settings_local_mode),
                         subtitle = "Usar IA local basada en reglas (sin Internet)",
                         trailing = {
                             Switch(
@@ -152,7 +152,7 @@ fun SettingsScreen(
                     icon = { Icon(Icons.Default.Security, contentDescription = null, tint = colors.tertiary) }
                 ) {
                     SettingRow(
-                        title = stringResource(com.shizuku.aioperator.R.string.settings_auto_connect),
+                        title = stringResource(com.shizuku.aioperator.feature.settings.R.string.settings_auto_connect),
                         subtitle = "Conectar automáticamente al iniciar la app",
                         trailing = {
                             Switch(
@@ -167,7 +167,7 @@ fun SettingsScreen(
             // Notifications
             item {
                 SectionCard(
-                    title = stringResource(com.shizuku.aioperator.R.string.settings_notifications),
+                    title = stringResource(com.shizuku.aioperator.feature.settings.R.string.settings_notifications),
                     icon = { Icon(Icons.Default.Description, contentDescription = null, tint = colors.warning) }
                 ) {
                     SettingRow(
@@ -242,11 +242,11 @@ fun SettingsScreen(
             // Data
             item {
                 SectionCard(
-                    title = stringResource(com.shizuku.aioperator.R.string.settings_data_storage),
+                    title = stringResource(com.shizuku.aioperator.feature.settings.R.string.settings_data_storage),
                     icon = { Icon(Icons.Default.Description, contentDescription = null, tint = colors.secondary) }
                 ) {
                     SettingRow(
-                        title = stringResource(com.shizuku.aioperator.R.string.settings_clear_data),
+                        title = stringResource(com.shizuku.aioperator.feature.settings.R.string.settings_clear_data),
                         subtitle = "Eliminar todos los datos de la app (historial, configuración, informes)",
                         trailing = {
                             androidx.compose.material3.TextButton(
@@ -263,7 +263,7 @@ fun SettingsScreen(
             // About
             item {
                 SectionCard(
-                    title = stringResource(com.shizuku.aioperator.R.string.settings_about),
+                    title = stringResource(com.shizuku.aioperator.feature.settings.R.string.settings_about),
                     icon = { Icon(Icons.Default.Info, contentDescription = null, tint = colors.onSurfaceVariant) }
                 ) {
                     SettingRow(

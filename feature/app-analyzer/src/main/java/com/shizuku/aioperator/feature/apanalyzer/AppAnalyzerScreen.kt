@@ -87,7 +87,7 @@ fun AppAnalyzerScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(text = stringResource(com.shizuku.aioperator.R.string.app_analyzer_title), fontSize = 20.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, color = colors.onSurface)
+                    Text(text = stringResource(com.shizuku.aioperator.feature.apanalyzer.R.string.app_analyzer_title), fontSize = 20.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, color = colors.onSurface)
                 }
 
                 // Search field
@@ -98,7 +98,7 @@ fun AppAnalyzerScreen(
                         viewModel.setSearchQuery(newText)
                     },
                     modifier = Modifier.fillMaxWidth(),
-                    placeholder = { Text(stringResource(com.shizuku.aioperator.R.string.app_analyzer_search), color = colors.onSurfaceVariant) },
+                    placeholder = { Text(stringResource(com.shizuku.aioperator.feature.apanalyzer.R.string.app_analyzer_search), color = colors.onSurfaceVariant) },
                     leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = colors.onSurfaceVariant) },
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                     colors = TextFieldDefaults.textFieldColors(
@@ -113,10 +113,10 @@ fun AppAnalyzerScreen(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    FilterChip(label = stringResource(com.shizuku.aioperator.R.string.app_analyzer_all_apps), selected = filter == AppCategory.OTHER, onClick = { viewModel.setFilter(AppCategory.OTHER) })
-                    FilterChip(label = stringResource(com.shizuku.aioperator.R.string.app_analyzer_system_apps), selected = filter == AppCategory.SYSTEM, onClick = { viewModel.setFilter(AppCategory.SYSTEM) })
-                    FilterChip(label = stringResource(com.shizuku.aioperator.R.string.app_analyzer_user_apps), selected = filter == AppCategory.USER, onClick = { viewModel.setFilter(AppCategory.USER) })
-                    FilterChip(label = stringResource(com.shizuku.aioperator.R.string.app_analyzer_disabled_apps), selected = filter == AppCategory.DISABLED, onClick = { viewModel.setFilter(AppCategory.DISABLED) })
+                    FilterChip(label = stringResource(com.shizuku.aioperator.feature.apanalyzer.R.string.app_analyzer_all_apps), selected = filter == AppCategory.OTHER, onClick = { viewModel.setFilter(AppCategory.OTHER) })
+                    FilterChip(label = stringResource(com.shizuku.aioperator.feature.apanalyzer.R.string.app_analyzer_system_apps), selected = filter == AppCategory.SYSTEM, onClick = { viewModel.setFilter(AppCategory.SYSTEM) })
+                    FilterChip(label = stringResource(com.shizuku.aioperator.feature.apanalyzer.R.string.app_analyzer_user_apps), selected = filter == AppCategory.USER, onClick = { viewModel.setFilter(AppCategory.USER) })
+                    FilterChip(label = stringResource(com.shizuku.aioperator.feature.apanalyzer.R.string.app_analyzer_disabled_apps), selected = filter == AppCategory.DISABLED, onClick = { viewModel.setFilter(AppCategory.DISABLED) })
                 }
             }
         }

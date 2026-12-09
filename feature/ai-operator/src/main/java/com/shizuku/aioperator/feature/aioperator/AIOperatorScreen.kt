@@ -87,8 +87,8 @@ fun AIOperatorScreen(
                         Icon(Icons.Default.SmartToy, contentDescription = null, tint = colors.primary)
                     }
                     androidx.compose.foundation.layout.Column {
-                        Text(text = stringResource(com.shizuku.aioperator.R.string.ai_operator_title), fontSize = 20.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, color = colors.onSurface)
-                        Text(text = stringResource(com.shizuku.aioperator.R.string.ai_operator_no_connection), fontSize = 12.sp, color = colors.onSurfaceVariant)
+                        Text(text = stringResource(com.shizuku.aioperator.feature.aioperator.R.string.ai_operator_title), fontSize = 20.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, color = colors.onSurface)
+                        Text(text = stringResource(com.shizuku.aioperator.feature.aioperator.R.string.ai_operator_no_connection), fontSize = 12.sp, color = colors.onSurfaceVariant)
                     }
                 }
                 IconButton(onClick = { viewModel.clearHistory() }) {
@@ -140,7 +140,7 @@ fun AIOperatorScreen(
                     value = inputText,
                     onValueChange = { inputText = it },
                     modifier = Modifier.weight(1f),
-                    placeholder = { Text(stringResource(com.shizuku.aioperator.R.string.ai_operator_hint), color = colors.onSurfaceVariant) },
+                    placeholder = { Text(stringResource(com.shizuku.aioperator.feature.aioperator.R.string.ai_operator_hint), color = colors.onSurfaceVariant) },
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
                     keyboardActions = androidx.compose.ui.text.input.KeyboardActions(
                         onDone = { sendMessage() }

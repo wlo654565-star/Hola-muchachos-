@@ -92,7 +92,7 @@ fun HistoryScreen(
                         Icon(Icons.Default.History, contentDescription = null, tint = colors.primary)
                     }
                     androidx.compose.foundation.layout.Column {
-                        Text(text = stringResource(com.shizuku.aioperator.R.string.history_title), fontSize = 20.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, color = colors.onSurface)
+                        Text(text = stringResource(com.shizuku.aioperator.feature.history.R.string.history_title), fontSize = 20.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, color = colors.onSurface)
                         Text(text = "Conversaciones, operaciones e informes", fontSize = 12.sp, color = colors.onSurfaceVariant)
                     }
                 }
@@ -113,9 +113,9 @@ fun HistoryScreen(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(0.dp)
             ) {
-                TabButton(title = stringResource(com.shizuku.aioperator.R.string.history_conversations), selected = true, onClick = {})
-                TabButton(title = stringResource(com.shizuku.aioperator.R.string.history_operations), selected = false, onClick = {})
-                TabButton(title = stringResource(com.shizuku.aioperator.R.string.history_reports), selected = false, onClick = {})
+                TabButton(title = stringResource(com.shizuku.aioperator.feature.history.R.string.history_conversations), selected = true, onClick = {})
+                TabButton(title = stringResource(com.shizuku.aioperator.feature.history.R.string.history_operations), selected = false, onClick = {})
+                TabButton(title = stringResource(com.shizuku.aioperator.feature.history.R.string.history_reports), selected = false, onClick = {})
             }
         }
 

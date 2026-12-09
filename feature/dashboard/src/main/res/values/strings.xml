@@ -1,0 +1,8 @@
+<resources>
+    <string name="dashboard_title">Dashboard</string>
+    <string name="refresh">Actualizar</string>
+    <string name="dashboard_shizuku_status">Shizuku Status</string>
+    <string name="dashboard_ram_available">RAM Available</string>
+    <string name="dashboard_storage">Storage</string>
+    <string name="dashboard_battery">Battery</string>
+</resources>

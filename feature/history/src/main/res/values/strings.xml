@@ -1,0 +1,6 @@
+<resources>
+    <string name="history_title">Historial</string>
+    <string name="history_conversations">Conversaciones</string>
+    <string name="history_operations">Operaciones</string>
+    <string name="history_reports">Informes</string>
+</resources>

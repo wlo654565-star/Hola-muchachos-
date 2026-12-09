@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_analyzer_title">Analizador de Apps</string>
+    <string name="app_analyzer_search">Buscar apps…</string>
+    <string name="app_analyzer_all_apps">Todas las Apps</string>
+    <string name="app_analyzer_system_apps">Apps del Sistema</string>
+    <string name="app_analyzer_user_apps">Apps de Usuario</string>
+    <string name="app_analyzer_disabled_apps">Apps Deshabilitadas</string>
+</resources>

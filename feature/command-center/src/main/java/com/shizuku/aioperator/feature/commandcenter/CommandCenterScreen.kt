@@ -98,7 +98,7 @@ fun CommandCenterScreen(
                         Icon(Icons.Default.Terminal, contentDescription = null, tint = colors.primary)
                     }
                     androidx.compose.foundation.layout.Column {
-                        Text(text = stringResource(com.shizuku.aioperator.R.string.command_center_title), fontSize = 20.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, color = colors.onSurface)
+                        Text(text = stringResource(com.shizuku.aioperator.feature.commandcenter.R.string.command_center_title), fontSize = 20.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, color = colors.onSurface)
                         Text(text = "Lista blanca de operaciones autorizadas", fontSize = 12.sp, color = colors.onSurfaceVariant)
                     }
                 }

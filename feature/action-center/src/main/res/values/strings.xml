@@ -1,0 +1,4 @@
+<resources>
+    <string name="action_center_title">Centro de Acciones</string>
+    <string name="action_center_warning">Advertencia: Esta acción puede afectar el funcionamiento del sistema</string>
+</resources>

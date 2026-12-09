@@ -1,0 +1,8 @@
+<resources>
+    <string name="system_monitor_title">Monitor del Sistema</string>
+    <string name="system_monitor_ram_total">RAM Total</string>
+    <string name="system_monitor_cpu_info">Información CPU</string>
+    <string name="system_monitor_battery_level">Nivel de Batería</string>
+    <string name="system_monitor_storage_total">Almacenamiento Total</string>
+    <string name="system_monitor_device_info">Info Dispositivo</string>
+</resources>
