@@ -1,7 +1,7 @@
 plugins {
+    id("com.android.library")
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.kapt")
-    id("com.google.devtools.ksp")
 }
 
 android {
@@ -11,8 +11,6 @@ android {
     defaultConfig {
         minSdk = 26
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0.0"
     }
 
     compileOptions {
