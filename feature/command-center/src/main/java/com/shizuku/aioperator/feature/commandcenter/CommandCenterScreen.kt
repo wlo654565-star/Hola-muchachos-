@@ -1,5 +1,6 @@
 package com.shizuku.aioperator.feature.commandcenter
 
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -146,7 +147,7 @@ fun CommandCenterScreen(
 
                 // History
                 item {
-                    spacer(16.dp)
+                    Spacer(modifier = Modifier.height(16.dp))
                 }
                 item {
                     historyResult.onSuccess { executions ->

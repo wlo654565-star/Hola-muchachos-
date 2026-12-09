@@ -1,5 +1,6 @@
 package com.shizuku.aioperator.feature.history
 
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -141,7 +142,7 @@ fun HistoryScreen(
 
                 // Operations
                 item {
-                    spacer(16.dp)
+                    Spacer(modifier = Modifier.height(16.dp))
                 }
                 item {
                     operationHistory.onSuccess { executions ->
@@ -155,7 +156,7 @@ fun HistoryScreen(
 
                 // Reports
                 item {
-                    spacer(16.dp)
+                    Spacer(modifier = Modifier.height(16.dp))
                 }
                 item {
                     reports.onSuccess { reportList ->

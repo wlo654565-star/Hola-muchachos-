@@ -270,9 +270,7 @@ fun ActionsCard(
                         onClick = { viewModel.executeTestCommand() }
                     )
                 )) { action ->
-                    item {
                         ActionRow(action = action)
-                    }
                 }
             }
         }

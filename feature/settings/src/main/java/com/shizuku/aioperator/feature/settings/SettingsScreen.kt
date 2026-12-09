@@ -1,5 +1,7 @@
 package com.shizuku.aioperator.feature.settings
 
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -9,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.spacer
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -32,7 +33,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.unit.dp
 import com.shizuku.aioperator.security.SecurityManager
 import com.shizuku.aioperator.domain.model.RiskLevel
 import com.shizuku.aioperator.ui.theme.Theme
@@ -43,10 +43,9 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.SmartToy
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filedescription
-import androidx.compose.material.icons.filedownload
+import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Security
-import androidx.compose.material.icons.filedescription
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.runtime.collectAsStateWithLifecycle
 

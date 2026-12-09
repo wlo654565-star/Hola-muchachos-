@@ -1,5 +1,7 @@
 package com.shizuku.aioperator.feature.apanalyzer
 
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -9,14 +11,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.spacer
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Chip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -34,7 +34,6 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardOptions
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.unit.dp
 import com.shizuku.aioperator.domain.model.AppCategory
 import com.shizuku.aioperator.domain.model.AppInfo
 import com.shizuku.aioperator.domain.repository.Result
@@ -210,17 +209,17 @@ fun AppListItem(app: AppInfo, onClick: () -> Unit) {
                 ) {
                     Text(text = app.name, fontSize = 16.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium, color = colors.onSurface, maxLines = 1, overflow = androidx.compose.ui.text.TextOverflow.Ellipsis)
                     if (!app.isEnabled) {
-                        Chip(
+                        androidx.compose.material3.AssistChip(
                             onClick = { /* Handle enable */ },
                             label = { Text("Deshabilitada", fontSize = 10.sp, color = colors.error) },
-                            colors = androidx.compose.material3.ChipDefaults.chipColors(containerColor = colors.errorContainer),
+                            colors = androidx.compose.material3.AssistChipDefaults.assistChipColors(containerColor = colors.errorContainer),
                             modifier = Modifier.height(20.dp)
                         )
                     } else if (app.isSystemApp) {
                         Chip(
                             onClick = { /* No action */ },
                             label = { Text("Sistema", fontSize = 10.sp, color = colors.secondary) },
-                            colors = androidx.compose.material3.ChipDefaults.chipColors(containerColor = colors.secondaryContainer),
+                            colors = androidx.compose.material3.AssistChipDefaults.assistChipColors(containerColor = colors.secondaryContainer),
                             modifier = Modifier.height(20.dp)
                         )
                     }
@@ -247,11 +246,11 @@ fun AppListItem(app: AppInfo, onClick: () -> Unit) {
 @Composable
 fun FilterChip(label: String, selected: Boolean, onClick: () -> Unit) {
     val colors = colorScheme
-    Chip(
+    androidx.compose.material3.FilterChip(
         selected = selected,
         onClick = onClick,
         label = { Text(label, fontSize = 12.sp) },
-        colors = androidx.compose.material3.ChipDefaults.chipColors(
+        colors = androidx.compose.material3.FilterChipDefaults.filterChipColors(
             containerColor = if (selected) colors.primaryContainer else colors.surfaceContainer,
             selectedContainerColor = colors.primaryContainer
         ),

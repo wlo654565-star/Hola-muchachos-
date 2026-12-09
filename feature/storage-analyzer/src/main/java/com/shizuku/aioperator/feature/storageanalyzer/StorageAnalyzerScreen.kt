@@ -232,7 +232,6 @@ fun AnalysisCard(storageInfo: StorageInfo) {
                     "Grupos duplicados" to storageInfo.duplicateGroups.size.toString(),
                     "Escaneado en" to "${storageInfo.scanDuration}ms"
                 )) { (label, value) ->
-                    item {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -244,7 +243,6 @@ fun AnalysisCard(storageInfo: StorageInfo) {
                             Text(text = label, fontSize = 14.sp, color = colors.onSurfaceVariant)
                             Text(text = value, fontSize = 14.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium, color = colors.onSurface)
                         }
-                    }
                 }
             }
         }

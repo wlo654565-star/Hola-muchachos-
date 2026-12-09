@@ -1,5 +1,6 @@
 package com.shizuku.aioperator.feature.actioncenter
 
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -167,7 +168,7 @@ fun ActionCenterScreen(
                     // Enabled user apps section
                     if (enabledUserApps.isNotEmpty()) {
                         item {
-                            spacer(16.dp)
+                            Spacer(modifier = Modifier.height(16.dp))
                         }
                         item {
                             SectionHeader(title = "Apps de Usuario (${enabledUserApps.size})", color = colors.primary)
@@ -298,17 +299,17 @@ fun ActionAppItem(
                     ) {
                         Text(text = app.name, fontSize = 16.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium, color = colors.onSurface, maxLines = 1, overflow = androidx.compose.ui.text.TextOverflow.Ellipsis)
                         if (!app.isEnabled) {
-                            androidx.compose.material3.Chip(
+                            androidx.compose.material3.AssistChip(
                                 onClick = { /* No action */ },
                                 label = { Text("Deshabilitada", fontSize = 10.sp, color = colors.error) },
-                                colors = androidx.compose.material3.ChipDefaults.chipColors(containerColor = colors.errorContainer),
+                                colors = androidx.compose.material3.AssistChipDefaults.assistChipColors(containerColor = colors.errorContainer),
                                 modifier = Modifier.height(20.dp)
                             )
                         } else if (app.isSystemApp) {
-                            androidx.compose.material3.Chip(
+                            androidx.compose.material3.AssistChip(
                                 onClick = { /* No action */ },
                                 label = { Text("Sistema", fontSize = 10.sp, color = colors.secondary) },
-                                colors = androidx.compose.material3.ChipDefaults.chipColors(containerColor = colors.secondaryContainer),
+                                colors = androidx.compose.material3.AssistChipDefaults.assistChipColors(containerColor = colors.secondaryContainer),
                                 modifier = Modifier.height(20.dp)
                             )
                         }
