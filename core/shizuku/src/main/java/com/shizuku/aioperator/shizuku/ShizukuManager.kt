@@ -169,9 +169,6 @@ class ShizukuManager(
         return withContext(Dispatchers.IO) {
             log("Connecting to Shizuku")
             try {
-                if (!Shizuku.pingBinder()) {
-                    Shizuku.start()
-                }
                 val connected = Shizuku.pingBinder()
                 updateStatus()
                 log("Connection result: $connected")
@@ -187,9 +184,8 @@ class ShizukuManager(
         return withContext(Dispatchers.IO) {
             log("Disconnecting from Shizuku")
             try {
-                Shizuku.stop()
                 updateStatus()
-                Result.Success(true)
+                Result.Success(Shizuku.pingBinder())
             } catch (e: Exception) {
                 log("Disconnect error: ${e.message}")
                 Result.Error(e)

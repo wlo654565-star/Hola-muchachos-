@@ -1,5 +1,8 @@
 package com.shizuku.aioperator.domain.repository
 
+import android.os.Parcel
+import android.os.Parcelable
+
 import com.shizuku.aioperator.domain.model.AIProvider
 import com.shizuku.aioperator.domain.model.AIResponse
 import com.shizuku.aioperator.domain.model.ChatMessage
@@ -200,6 +203,3 @@ data class ParameterValidation(
         }
     }
 }
-
-import android.os.Parcel
-import android.os.Parcelable

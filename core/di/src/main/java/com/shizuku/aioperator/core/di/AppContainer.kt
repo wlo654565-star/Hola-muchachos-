@@ -2,12 +2,11 @@ package com.shizuku.aioperator.core.di
 
 import android.app.Application
 import android.content.Context
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import com.shizuku.aioperator.core.ai.LocalAIEngine
-import com.shizuku.aioperator.core.database.AppDatabase
-import com.shizuku.aioperator.core.security.SecurityManager
-import com.shizuku.aioperator.core.shizuku.ShizukuManager
+import com.shizuku.aioperator.ai.LocalAIEngine
+import com.shizuku.aioperator.database.AppDatabase
+import com.shizuku.aioperator.security.SecurityManager
+import com.shizuku.aioperator.shizuku.ShizukuManager
 import com.shizuku.aioperator.data.ai.AIRepositoryImpl
 import com.shizuku.aioperator.data.app.AppRepositoryImpl
 import com.shizuku.aioperator.data.command.CommandRepositoryImpl
@@ -63,10 +62,10 @@ class AppContainer(private val application: Application) {
 
     // Shim adapters for cross-module dependencies
     val shimAppRepository: ShimRepository = object : ShimRepository {
-        override fun getAllApps(forceRefresh: Boolean = false) = appRepository.getAllApps(forceRefresh)
-        override fun getSystemApps(forceRefresh: Boolean = false) = appRepository.getSystemApps(forceRefresh)
-        override fun getUserApps(forceRefresh: Boolean = false) = appRepository.getUserApps(forceRefresh)
-        override fun getDisabledApps(forceRefresh: Boolean = false) = appRepository.getDisabledApps(forceRefresh)
+        override suspend fun getAllApps(forceRefresh: Boolean) = appRepository.getAllApps(forceRefresh)
+        override suspend fun getSystemApps(forceRefresh: Boolean) = appRepository.getSystemApps(forceRefresh)
+        override suspend fun getUserApps(forceRefresh: Boolean) = appRepository.getUserApps(forceRefresh)
+        override suspend fun getDisabledApps(forceRefresh: Boolean) = appRepository.getDisabledApps(forceRefresh)
     }
 
     val shimShizukuRepository: ShimShizukuRepository = object : ShimShizukuRepository {
@@ -74,11 +73,6 @@ class AppContainer(private val application: Application) {
     }
 
     // ViewModel Factories
-    val mainViewModelFactory = ViewModelProvider.Factory { modelClass ->
-        // MainActivity doesn't need a ViewModel
-        throw IllegalArgumentException("Unknown ViewModel")
-    }
-
     val dashboardViewModelFactory = ViewModelProvider.Factory { modelClass ->
         if (modelClass.isAssignableFrom(DashboardViewModel::class.java)) {
             DashboardViewModel(appRepository as AppRepositoryImpl, systemRepository as SystemRepositoryImpl, shimShizukuRepository)
@@ -181,20 +175,10 @@ class AppContainer(private val application: Application) {
     }
 }
 
-// Extension to get container from Context
-fun Context.getContainer(): AppContainer {
-    val app = applicationContext as ShizukuAIApplication
-    return app.container
+interface ContainerProvider {
+    val container: AppContainer
 }
 
-// Shim interfaces for cross-module dependencies
-interface ShimRepository {
-    fun getAllApps(forceRefresh: Boolean = false): com.shizuku.aioperator.domain.repository.Result<List<com.shizuku.aioperator.domain.model.AppInfo>>
-    fun getSystemApps(forceRefresh: Boolean = false): com.shizuku.aioperator.domain.repository.Result<List<com.shizuku.aioperator.domain.model.AppInfo>>
-    fun getUserApps(forceRefresh: Boolean = false): com.shizuku.aioperator.domain.repository.Result<List<com.shizuku.aioperator.domain.model.AppInfo>>
-    fun getDisabledApps(forceRefresh: Boolean = false): com.shizuku.aioperator.domain.repository.Result<List<com.shizuku.aioperator.domain.model.AppInfo>>
-}
-
-interface ShimShizukuRepository {
-    fun observeShizukuStatus(): kotlinx.coroutines.flow.Flow<com.shizuku.aioperator.domain.repository.Result<com.shizuku.aioperator.domain.model.ShizukuStatus>>
-}
+fun Context.getContainer(): AppContainer =
+    (applicationContext as? ContainerProvider)?.container
+        ?: throw IllegalStateException("Application must implement ContainerProvider")

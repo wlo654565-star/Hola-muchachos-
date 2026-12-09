@@ -1,5 +1,7 @@
 package com.shizuku.aioperator.feature.storageanalyzer
 
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -9,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.spacer
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -28,7 +29,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.unit.dp
 import com.shizuku.aioperator.domain.model.StorageInfo
 import com.shizuku.aioperator.domain.repository.Result
 import com.shizuku.aioperator.ui.theme.Theme
@@ -37,11 +37,11 @@ import com.shizuku.aioperator.ui.theme.typography
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Storage
 import androidx.compose.material.icons.filled.Folder
-import androidx.compose.material.icons.filedescription
+import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filedownload
+import androidx.compose.material.icons.filled.Download
 import androidx.compose.runtime.collectAsStateWithLifecycle
 
 @Composable
@@ -166,7 +166,6 @@ fun VolumesCard(volumes: List<StorageInfo>, onVolumeClick: (String) -> Unit) {
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)
             ) {
                 items(volumes) { volume ->
-                    item {
                         androidx.compose.material3.TextButton(
                             onClick = { onVolumeClick(volume.path) },
                             modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)
@@ -204,7 +203,6 @@ fun VolumesCard(volumes: List<StorageInfo>, onVolumeClick: (String) -> Unit) {
                                 }
                             }
                         }
-                    }
                 }
             }
         }
@@ -270,7 +268,6 @@ fun LargeFilesCard(files: List<com.shizuku.aioperator.domain.model.FileInfo>) {
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)
             ) {
                 items(files.take(20)) { file ->
-                    item {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -285,7 +282,6 @@ fun LargeFilesCard(files: List<com.shizuku.aioperator.domain.model.FileInfo>) {
                             }
                             Text(text = file.formattedSize, fontSize = 13.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, color = colors.error)
                         }
-                    }
                 }
             }
         }
@@ -309,7 +305,6 @@ fun DuplicatesCard(groups: List<com.shizuku.aioperator.domain.model.DuplicateGro
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)
             ) {
                 items(groups.take(10)) { group ->
-                    item {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -323,7 +318,6 @@ fun DuplicatesCard(groups: List<com.shizuku.aioperator.domain.model.DuplicateGro
                                 Text(text = "Espacio desperdiciado: ${group.formattedWastedSpace}", fontSize = 11.sp, color = colors.warning)
                             }
                         }
-                    }
                 }
             }
         }
@@ -347,7 +341,6 @@ fun TopFoldersCard(folders: List<com.shizuku.aioperator.domain.model.FolderInfo>
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)
             ) {
                 items(folders.take(20)) { folder ->
-                    item {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -362,7 +355,6 @@ fun TopFoldersCard(folders: List<com.shizuku.aioperator.domain.model.FolderInfo>
                             }
                             Text(text = folder.formattedSize, fontSize = 13.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, color = colors.primary)
                         }
-                    }
                 }
             }
         }
@@ -388,7 +380,6 @@ fun ExtensionsCard(stats: Map<String, com.shizuku.aioperator.domain.model.Extens
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)
             ) {
                 items(sortedStats.take(20)) { stat ->
-                    item {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -403,7 +394,6 @@ fun ExtensionsCard(stats: Map<String, com.shizuku.aioperator.domain.model.Extens
                             }
                             Text(text = "${String.format("%.1f", stat.percentage)}%", fontSize = 13.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, color = colors.primary)
                         }
-                    }
                 }
             }
         }

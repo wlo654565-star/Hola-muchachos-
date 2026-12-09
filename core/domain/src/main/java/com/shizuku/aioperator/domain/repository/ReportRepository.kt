@@ -1,5 +1,8 @@
 package com.shizuku.aioperator.domain.repository
 
+import android.os.Parcel
+import android.os.Parcelable
+
 import com.shizuku.aioperator.domain.model.Report
 import kotlinx.coroutines.flow.Flow
 
@@ -169,6 +172,3 @@ enum class ExportFormat {
     MARKDOWN,
     CSV
 }
-
-import android.os.Parcel
-import android.os.Parcelable

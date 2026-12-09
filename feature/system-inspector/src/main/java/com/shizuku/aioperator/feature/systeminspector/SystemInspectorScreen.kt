@@ -1,5 +1,7 @@
 package com.shizuku.aioperator.feature.systeminspector
 
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -9,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.spacer
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -28,7 +29,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.unit.dp
 import com.shizuku.aioperator.domain.repository.ProcessInfo
 import com.shizuku.aioperator.domain.repository.Result
 import com.shizuku.aioperator.domain.repository.ServiceInfo
@@ -37,11 +37,12 @@ import com.shizuku.aioperator.ui.theme.colorScheme
 import com.shizuku.aioperator.ui.theme.typography
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BugReport
-import androidx.compose.material.icons.filedescription
+import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filedescription
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.runtime.collectAsStateWithLifecycle
 
 @Composable
@@ -163,7 +164,6 @@ fun PropertiesCard(properties: Map<String, String>) {
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)
             ) {
                 items(properties.toList().sortedBy { it.first }.take(50)) { (key, value) ->
-                    item {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -175,7 +175,6 @@ fun PropertiesCard(properties: Map<String, String>) {
                             Text(text = key, fontSize = 13.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium, color = colors.onSurface, maxLines = 1, overflow = androidx.compose.ui.text.TextOverflow.Ellipsis)
                             Text(text = value, fontSize = 12.sp, color = colors.onSurfaceVariant, maxLines = 1, overflow = androidx.compose.ui.text.TextOverflow.Ellipsis)
                         }
-                    }
                 }
             }
         }
@@ -205,7 +204,6 @@ fun ProcessesCard(processes: List<ProcessInfo>) {
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)
             ) {
                 items(processes.take(30)) { process ->
-                    item {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -226,7 +224,6 @@ fun ProcessesCard(processes: List<ProcessInfo>) {
                                 }
                             }
                         }
-                    }
                 }
             }
         }
@@ -256,7 +253,6 @@ fun ServicesCard(services: List<ServiceInfo>) {
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)
             ) {
                 items(services.take(30)) { service ->
-                    item {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -273,24 +269,23 @@ fun ServicesCard(services: List<ServiceInfo>) {
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
                                 if (service.isRunning) {
-                                    androidx.compose.material3.Chip(
+                                    androidx.compose.material3.AssistChip(
                                         onClick = { /* No action */ },
                                         label = { Text("En ejecución", fontSize = 10.sp, color = colors.tertiary) },
-                                        colors = androidx.compose.material3.ChipDefaults.chipColors(containerColor = colors.tertiaryContainer),
+                                        colors = androidx.compose.material3.AssistChipDefaults.assistChipColors(containerColor = colors.tertiaryContainer),
                                         modifier = Modifier.height(20.dp)
                                     )
                                 }
                                 if (service.isForeground) {
-                                    androidx.compose.material3.Chip(
+                                    androidx.compose.material3.AssistChip(
                                         onClick = { /* No action */ },
                                         label = { Text("Foreground", fontSize = 10.sp, color = colors.primary) },
-                                        colors = androidx.compose.material3.ChipDefaults.chipColors(containerColor = colors.primaryContainer),
+                                        colors = androidx.compose.material3.AssistChipDefaults.assistChipColors(containerColor = colors.primaryContainer),
                                         modifier = Modifier.height(20.dp)
                                     )
                                 }
                             }
                         }
-                    }
                 }
             }
         }

@@ -2,7 +2,7 @@ package com.shizuku.aioperator.feature.settings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.shizuku.aioperator.core.security.SecurityManager
+import com.shizuku.aioperator.security.SecurityManager
 import com.shizuku.aioperator.domain.model.RiskLevel
 import com.shizuku.aioperator.domain.repository.Result
 import kotlinx.coroutines.flow.MutableStateFlow

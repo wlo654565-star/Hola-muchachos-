@@ -1,5 +1,7 @@
 package com.shizuku.aioperator.feature.history
 
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -9,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.spacer
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -31,7 +32,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.unit.dp
 import com.shizuku.aioperator.domain.model.ChatMessage
 import com.shizuku.aioperator.domain.model.OperationExecution
 import com.shizuku.aioperator.domain.model.Report
@@ -44,8 +44,8 @@ import com.shizuku.aioperator.ui.theme.typography
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filedescription
-import androidx.compose.material.icons.filedownload
+import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Error
@@ -237,7 +237,6 @@ fun ConversationsCard(messages: List<ChatMessage>) {
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)
             ) {
                 items(messages.take(10)) { message ->
-                    item {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -262,7 +261,6 @@ fun ConversationsCard(messages: List<ChatMessage>) {
                                 }
                             }
                         }
-                    }
                 }
             }
         }
@@ -286,9 +284,7 @@ fun OperationsHistoryCard(executions: List<OperationExecution>) {
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)
             ) {
                 items(executions.take(10)) { execution ->
-                    item {
                         ExecutionHistoryRow(execution = execution)
-                    }
                 }
             }
         }
@@ -350,9 +346,7 @@ fun ReportsCard(reports: List<Report>) {
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)
             ) {
                 items(reports.take(10)) { report ->
-                    item {
                         ReportRow(report = report)
-                    }
                 }
             }
         }

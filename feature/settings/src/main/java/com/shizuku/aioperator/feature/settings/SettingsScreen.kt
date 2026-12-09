@@ -33,7 +33,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.dp
-import com.shizuku.aioperator.core.security.SecurityManager
+import com.shizuku.aioperator.security.SecurityManager
 import com.shizuku.aioperator.domain.model.RiskLevel
 import com.shizuku.aioperator.ui.theme.Theme
 import com.shizuku.aioperator.ui.theme.colorScheme

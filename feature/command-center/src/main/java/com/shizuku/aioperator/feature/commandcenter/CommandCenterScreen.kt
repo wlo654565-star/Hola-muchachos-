@@ -1,5 +1,7 @@
 package com.shizuku.aioperator.feature.commandcenter
 
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -9,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.spacer
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -35,7 +36,6 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardOptions
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.unit.dp
 import com.shizuku.aioperator.domain.model.OperationDefinition
 import com.shizuku.aioperator.domain.model.OperationExecution
 import com.shizuku.aioperator.domain.model.RiskLevel
@@ -53,7 +53,7 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Error
 import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filedescription
+import androidx.compose.material.icons.filled.Description
 import androidx.compose.runtime.collectAsStateWithLifecycle
 
 @Composable
@@ -235,9 +235,7 @@ fun OperationsCard(
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)
             ) {
                 items(operations) { operation ->
-                    item {
                         OperationRow(operation = operation, onExecute = onExecute)
-                    }
                 }
             }
         }
@@ -342,9 +340,7 @@ fun HistoryCard(
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)
             ) {
                 items(executions.take(20)) { execution ->
-                    item {
                         ExecutionRow(execution = execution, onRetry = onRetry)
-                    }
                 }
             }
         }

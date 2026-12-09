@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    package="com.shizuku.aioperator">
+    xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Permissions -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
@@ -24,7 +22,6 @@
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
     <uses-permission android:name="moe.shizuku.manager.permission.API_V23" />
 
-    <!-- Shizuku queries -->
     <queries>
         <package android:name="moe.shizuku.privileged.api" />
         <package android:name="moe.shizuku.manager" />
@@ -45,7 +42,6 @@
         android:requestLegacyExternalStorage="true"
         tools:targetApi="31">
 
-        <!-- Shizuku Provider -->
         <provider
             android:name="rikka.shizuku.ShizukuProvider"
             android:authorities="${applicationId}.shizuku"
@@ -54,7 +50,6 @@
             android:exported="true"
             android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
 
-        <!-- Main Activity -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -67,25 +62,21 @@
             </intent-filter>
         </activity>
 
-        <!-- Settings Activity -->
         <activity
             android:name=".SettingsActivity"
             android:exported="false"
             android:theme="@style/Theme.ShizukuAIOperator.NoActionBar" />
 
-        <!-- Report Export Activity -->
         <activity
             android:name=".ReportExportActivity"
             android:exported="false"
             android:theme="@style/Theme.ShizukuAIOperator.NoActionBar" />
 
-        <!-- Storage Permission Activity -->
         <activity
             android:name=".StoragePermissionActivity"
             android:exported="false"
             android:theme="@style/Theme.ShizukuAIOperator.NoActionBar" />
 
-        <!-- Shizuku Service Connection -->
         <service
             android:name=".services.ShizukuConnectionService"
             android:exported="false"

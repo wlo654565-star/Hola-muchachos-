@@ -2,7 +2,7 @@ package com.shizuku.aioperator.feature.shizukumanager
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.shizuku.aioperator.core.shizuku.ShizukuManager
+import com.shizuku.aioperator.shizuku.ShizukuManager
 import com.shizuku.aioperator.domain.model.ShizukuStatus
 import com.shizuku.aioperator.domain.repository.PermissionStatus
 import com.shizuku.aioperator.domain.repository.Result

@@ -1,5 +1,7 @@
 package com.shizuku.aioperator.feature.actioncenter
 
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -9,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.spacer
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -31,7 +32,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.unit.dp
 import com.shizuku.aioperator.domain.model.AppInfo
 import com.shizuku.aioperator.domain.model.RiskLevel
 import com.shizuku.aioperator.domain.repository.Result
@@ -42,7 +42,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayCircle
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filedescription
+import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Block
@@ -141,7 +141,6 @@ fun ActionCenterScreen(
                             SectionHeader(title = "Apps Deshabilitadas (${disabledApps.size})", color = colors.error)
                         }
                         items(disabledApps) { app ->
-                            item {
                                 ActionAppItem(
                                     app = app,
                                     isSelected = selectedApp?.packageName == app.packageName,
@@ -162,7 +161,6 @@ fun ActionCenterScreen(
                                     ),
                                     secondaryAction = null
                                 )
-                            }
                         }
                     }
 
@@ -175,7 +173,6 @@ fun ActionCenterScreen(
                             SectionHeader(title = "Apps de Usuario (${enabledUserApps.size})", color = colors.primary)
                         }
                         items(enabledUserApps) { app ->
-                            item {
                                 ActionAppItem(
                                     app = app,
                                     isSelected = selectedApp?.packageName == app.packageName,
@@ -201,7 +198,6 @@ fun ActionCenterScreen(
                                         onClick = { viewModel.forceStopApp(app.packageName) }
                                     )
                                 )
-                            }
                         }
                     }
                 }

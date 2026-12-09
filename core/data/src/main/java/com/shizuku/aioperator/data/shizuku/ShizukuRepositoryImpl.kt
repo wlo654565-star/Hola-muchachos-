@@ -139,9 +139,6 @@ class ShizukuRepositoryImpl(
     override suspend fun connect(): Result<Boolean> {
         return withContext(Dispatchers.IO) {
             try {
-                if (!Shizuku.pingBinder()) {
-                    Shizuku.start()
-                }
                 val connected = Shizuku.pingBinder()
                 updateStatus()
                 Result.Success(connected)
@@ -154,9 +151,8 @@ class ShizukuRepositoryImpl(
     override suspend fun disconnect(): Result<Boolean> {
         return withContext(Dispatchers.IO) {
             try {
-                Shizuku.stop()
                 updateStatus()
-                Result.Success(true)
+                Result.Success(Shizuku.pingBinder())
             } catch (e: Exception) {
                 Result.Error(e)
             }

@@ -1,41 +1,31 @@
 package com.shizuku.aioperator
 
 import android.app.Application
-import android.content.Context
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
-import rikka.shizuku.Shizuku
+import com.shizuku.aioperator.core.di.AppContainer
+import com.shizuku.aioperator.core.di.ContainerProvider
 
-class ShizukuAIApplication : Application() {
+class ShizukuAIApplication : Application(), ContainerProvider {
+
+    override val container: AppContainer by lazy(LazyThreadSafetyMode.SYNCHRONIZED) {
+        AppContainer(this)
+    }
 
     override fun onCreate() {
         super.onCreate()
-
-        // Initialize Shizuku
-        Shizuku.init(this)
-
-        // Start Shizuku service if permission granted
-        if (Shizuku.checkSelfPermission() == android.content.pm.PackageManager.PERMISSION_GRANTED) {
-            Shizuku.start()
-        }
-
-        // Register lifecycle callbacks
         ProcessLifecycleOwner.get().lifecycle.addObserver(AppLifecycleObserver())
-    }
-
-    companion object {
-        @Suppress("UNUSED_PARAMETER")
-        fun getInstance(context: Context): ShizukuAIApplication {
-            return context.applicationContext as ShizukuAIApplication
-        }
     }
 }
 
-class AppLifecycleObserver : androidx.lifecycle.DefaultLifecycleObserver {
-    override fun onStart(owner: androidx.lifecycle.LifecycleOwner) {
-        // App came to foreground
+class AppLifecycleObserver : DefaultLifecycleObserver {
+
+    override fun onStart(owner: LifecycleOwner) {
+        // La aplicación pasó a primer plano.
     }
 
-    override fun onStop(owner: androidx.lifecycle.LifecycleObserver) {
-        // App went to background
+    override fun onStop(owner: LifecycleOwner) {
+        // La aplicación pasó a segundo plano.
     }
 }
