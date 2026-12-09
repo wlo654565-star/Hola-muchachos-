@@ -1,6 +1,9 @@
 package com.shizuku.aioperator.domain.repository
 
 import com.shizuku.aioperator.domain.model.SystemInfo
+import com.shizuku.aioperator.domain.model.BatteryStatus
+import com.shizuku.aioperator.domain.model.BatteryHealth
+import com.shizuku.aioperator.domain.model.ChargingType
 import kotlinx.coroutines.flow.Flow
 
 interface SystemRepository {

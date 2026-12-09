@@ -1,6 +1,7 @@
 package com.shizuku.aioperator.domain.repository
 
 import com.shizuku.aioperator.domain.model.AppInfo
+import com.shizuku.aioperator.domain.model.AppComponents
 import kotlinx.coroutines.flow.Flow
 
 interface AppRepository {
@@ -11,7 +12,7 @@ interface AppRepository {
     suspend fun getAppByPackageName(packageName: String): Result<AppInfo>
     suspend fun searchApps(query: String): Result<List<AppInfo>>
     suspend fun getAppPermissions(packageName: String): Result<List<String>>
-    suspend fun getAppComponents(packageName: String): Result<AppInfo.AppComponents>
+    suspend fun getAppComponents(packageName: String): Result<AppComponents>
     suspend fun getAppSize(packageName: String): Result<Long>
     fun observeAllApps(): Flow<Result<List<AppInfo>>>
     fun observeSystemApps(): Flow<Result<List<AppInfo>>>
