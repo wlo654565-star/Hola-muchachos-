@@ -104,8 +104,8 @@ dependencies {
     implementation("androidx.constraintlayout:constraintlayout-compose:1.0.1")
 
     // Shizuku
-    implementation("dev.rikka.shizuku:api:13.5.4")
-    implementation("dev.rikka.shizuku:provider:13.5.4")
+    implementation("dev.rikka.shizuku:api:13.1.5")
+    implementation("dev.rikka.shizuku:provider:13.1.5")
 
     // Project modules
     implementation(project(":core:data"))
