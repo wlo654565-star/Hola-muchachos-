@@ -239,7 +239,7 @@ data class ProviderCapability(
     constructor(parcel: Parcel) : this(
         name = parcel.readString() ?: "",
         description = parcel.readString() ?: "",
-        supportedIntents = parcel.createStringArrayList()?.mapNotNull { value -> runCatching { IntentType.valueOf(value) }.getOrNull() } ?: emptyList()
+        supportedIntents = parcel.createStringArrayList()?.mapNotNull { value -> IntentType.values().firstOrNull { it.name == value } } ?: emptyList()
     )
 
     override fun writeToParcel(parcel: Parcel, flags: Int) {
@@ -298,7 +298,7 @@ data class AIResponse(
 ) : Parcelable {
 
     constructor(parcel: Parcel) : this(
-        message = parcel.readParcelable(ChatMessage::class.java.classLoader) ?: ChatMessage(MessageRole.ASSISTANT, ""),
+        message = parcel.readParcelable(ChatMessage::class.java.classLoader) ?: ChatMessage(role = MessageRole.ASSISTANT, content = ""),
         actions = parcel.createTypedArrayList(ActionReference.CREATOR) ?: emptyList(),
         suggestions = parcel.createStringArrayList() ?: emptyList(),
         error = parcel.readString()
